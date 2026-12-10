@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Z}[[x]]$ be the generating series of OEIS A365095. It is specified by $A(0)=1$",
+      "id": "integral-series-normalized",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    coeff 0 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n[x^{n-1}]\\frac{(1+(n-1)xA(x)^2)^n}{A(x)^n}=0\\qquad(n>1).\n$$",
+      "id": "defining-diagonal",
+      "lean_fragment": "(∀ n : ℕ, 1 < n →\n      coeff (n - 1) ((1 + C ((n : ℤ) - 1) * X * A ^ 2) ^ n *\n        invOfUnit A 1 ^ n) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that, for every positive integer $n$ and every integer $k$, the coefficient\n$$\n[x^{n-1}]\\frac{(1+(kn-1)xA(x)^2)^n}{A(x)^n}\n$$\nis divisible by $n^2$ in $\\mathbb{Z}$.",
+      "id": "all-perturbations-square-divisibility",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → ∀ k : ℤ,\n      (n : ℤ) ^ 2 ∣\n        coeff (n - 1) ((1 + C (k * (n : ℤ) - 1) * X * A ^ 2) ^ n *\n          invOfUnit A 1 ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operator $[x^j]$ takes the ordinary coefficient of degree $j$. Since $A(0)=1$, division by $A(x)^n$ means multiplication by the $n$th power of its formal inverse in $\\mathbb{Z}[[x]]$.",
+      "id": "coefficient-and-inverse-convention",
+      "lean_fragment": "coeff (n - 1) ((1 + C ((n : ℤ) - 1) * X * A ^ 2) ^ n *\n        invOfUnit A 1 ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defining equations start at $n=2$, and the divisibility claim starts at $n=1$. The parameter $k$ includes zero and negative integers.",
+      "id": "index-and-parameter-boundaries",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → ∀ k : ℤ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0bcf1daba99f8664c5ebe699df9a8738891402c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the full conjecture as an implication for a normalized integral formal power series satisfying the defining equations. The pinned TrureTuring existence and uniqueness results identify the intended series, and hanna_conjecture proves the full divisibility assertion.",
+      "credit": "Paul D. Hanna proposed FORMULA (2) in OEIS A365095, whose AUTHOR line dates the entry September 3, 2023. The complete formal answer is attributed to TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hanna’s defining equations give zero on the diagonal for n>1. FORMULA (2) asks about square divisibility of that coefficient under the integral perturbation n−1 to kn−1, simultaneously for all positive n and all integer k.",
+      "statement": "Let $A(x)\\in\\mathbb{Z}[[x]]$ be the generating series of OEIS A365095. It is specified by $A(0)=1$ and the equations\n$$\n[x^{n-1}]\\frac{(1+(n-1)xA(x)^2)^n}{A(x)^n}=0\\qquad(n>1).\n$$\nHanna conjectured that, for every positive integer $n$ and every integer $k$, the coefficient\n$$\n[x^{n-1}]\\frac{(1+(kn-1)xA(x)^2)^n}{A(x)^n}\n$$\nis divisible by $n^2$ in $\\mathbb{Z}$.",
+      "title": "Hanna’s square divisibility conjecture for the perturbed diagonal of OEIS A365095"
+    },
+    "zh": {
+      "contribution": "冻结目标将完整猜想表达为关于满足归一化及定义方程的整系数形式幂级数的蕴含命题。固定上游的存在性与唯一性声明确定该级数，hanna_conjecture 覆盖完整整除结论。",
+      "credit": "原猜想归于 Paul D. Hanna，OEIS A365095 的 AUTHOR 栏署 2023 年 9 月 3 日。完整形式化解答归于 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "原条目的定义方程使 n>1 时的对角系数为零。Hanna 在 FORMULA 第 (2) 式猜想，将参数 n−1 改为 kn−1 后，对所有正整数 n 和所有整数 k，所得系数仍具有模 n² 的整除性。",
+      "statement": "设 $A(x)\\in\\mathbb{Z}[[x]]$ 为 OEIS A365095 的生成级数，由 $A(0)=1$ 和下列方程确定。\n$$\n[x^{n-1}]\\frac{(1+(n-1)xA(x)^2)^n}{A(x)^n}=0\\qquad(n>1).\n$$\nHanna 猜想，对每个正整数 $n$ 和每个整数 $k$，系数\n$$\n[x^{n-1}]\\frac{(1+(kn-1)xA(x)^2)^n}{A(x)^n}\n$$\n在 $\\mathbb{Z}$ 中都能被 $n^2$ 整除。",
+      "title": "Hanna 关于 OEIS A365095 扰动对角系数的平方整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113452-4282-oeis-a365095-perturbed-diagonal-square-divisibility",
+  "review_scope": {
+    "boundary_cases": "The defining equations begin at n=2. The conclusion includes n=1 with divisor 1, k=1 with the original diagonal, and arbitrary zero and negative k.",
+    "correspondence": {
+      "conclusion": "The integer square (n : ℤ)^2 divides the ordinary degree-(n−1) coefficient of the nth power of 1+(kn−1)xA² multiplied by the nth formal inverse power of A.",
+      "correspondence": "The actual decoded English and Chinese statements and assumptions express these same conditions and conclusion. The same-version KaTeX report matches every delimited expression without warnings; the English text is the frozen README.",
+      "definitions": "A is an ordinary series in ℤ[[x]], coeff extracts its ordinary coefficient, C embeds integer constants, X is x, and invOfUnit A 1 provides its inverse under the constant-term normalization.",
+      "hypotheses": "The frozen proposition requires coeff 0 A = 1 and every defining coefficient to vanish for natural n>1. The conjecture then quantifies every positive natural n and every integer k.",
+      "reviewer": "site-review-N7SOonQb57sPmLmuST3OlfL0qkAoOCwoyEYt0Bu7Kr8",
+      "scope": "This target covers exactly FORMULA (2) under the NAME and EXAMPLE definition. The B coefficient parity and D modulo-sixteen assertions in RELATED SERIES are independently located and reserved as distinct candidates.",
+      "source_statement": "OEIS A365095 NAME, FORMULA (1) and (2), and EXAMPLE specify the normalized generating series and conjecture that the perturbed degree-(n−1) coefficient is divisible by n² for every positive n and integer k."
+    },
+    "dependencies": "Target.lean imports Mathlib.RingTheory.PowerSeries.Inverse and Mathlib.NumberTheory.Basic. The proof cites the fixed TrureTuring module at 1161e97e2525bf5f234321685d4420c8c52f30a4. Service elaboration and proof-repository CI remain the validation steps.",
+    "domains": "The series ring and output coefficient are integral. n is a natural index with strict positivity in the conjecture, k is an unrestricted integer, and every n−1 degree in the target is nonnegative.",
+    "nonvacuity": "The fixed generating_equation theorem establishes existence of a normalized integral series satisfying all defining equations. Its companion generating_unique identifies any normalized solution with generatingSeries.",
+    "preparer": "site-publication-b0bcf1daba99f8664c5ebe699df9a8738891402c",
+    "reviewer": "site-review-N7SOonQb57sPmLmuST3OlfL0qkAoOCwoyEYt0Bu7Kr8",
+    "source_sha256": "87d147d768332e67dc131803679b240f8d1a786ba1c137e65d89994e0d437766",
+    "target_digest": "be38305d779b208d48febfc0cfcb22164f3c0e990d63908f279d4c6733fe1eac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A365095. FORMULA (2), the coefficient divisibility conjecture for every n > 0 and all integer k. NAME supplies n > 1 for the defining equation in FORMULA (1). EXAMPLE gives the initial coefficient A(0) = 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed FORMULA (2). The TrureTuring theorem hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the full divisibility assertion. The companion declarations generating_equation and generating_unique verify that the series used there is the one specified by OEIS A365095.",
+    "revision": "b0bcf1daba99f8664c5ebe699df9a8738891402c",
+    "sha256": "87d147d768332e67dc131803679b240f8d1a786ba1c137e65d89994e0d437766"
+  },
+  "source_digest": "87d147d768332e67dc131803679b240f8d1a786ba1c137e65d89994e0d437766",
+  "sources": {
+    "README.md": {
+      "sha256": "87d147d768332e67dc131803679b240f8d1a786ba1c137e65d89994e0d437766"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.NumberTheory.Basic\n\nopen PowerSeries\n\n-- OEIS A365095, FORMULA (2), with the series specified by NAME.\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    coeff 0 A = 1 →\n    (∀ n : ℕ, 1 < n →\n      coeff (n - 1) ((1 + C ((n : ℤ) - 1) * X * A ^ 2) ^ n *\n        invOfUnit A 1 ^ n) = 0) →\n    ∀ (n : ℕ), 0 < n → ∀ k : ℤ,\n      (n : ℤ) ^ 2 ∣\n        coeff (n - 1) ((1 + C (k * (n : ℤ) - 1) * X * A ^ 2) ^ n *\n          invOfUnit A 1 ^ n)\n",
+    "state": "preparing",
+    "target_digest": "be38305d779b208d48febfc0cfcb22164f3c0e990d63908f279d4c6733fe1eac"
+  },
+  "target_id": "proposition"
+}
