@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant term is exactly one, not an arbitrary integer unit. The explicit normalization fixes the inverse and the same coefficient at degree zero.",
+      "clause": "integral-series-normalized",
+      "conclusion": "The divisibility assertion is conditional on the normalization and subsequent defining equations, so it applies to the series actually described by the entry.",
+      "definitions": "PowerSeries ℤ encodes the ordinary integer generating series stated in NAME and FORMULA (1); coeff 0 A represents its constant coefficient.",
+      "dependencies": "The domain and coefficient use Mathlib PowerSeries over ℤ. The import of PowerSeries.Inverse provides the normalized inverse used later.",
+      "hypotheses": "The assumption coeff 0 A = 1 imposes the leading unit fixed by EXAMPLE at line 269 and OFFSET at line 184.",
+      "nonvacuity": "At the fixed upstream revision generating_equation, lines 225–228, exhibits generatingSeries satisfying both defining conditions; generating_unique identifies any such A.",
+      "quantifiers": "The universal binder ranges over every A in the ring of integer formal power series; the defining conditions identify the intended unique series.",
+      "scope_and_credit": "The normalized generating series comes from Hanna’s A365095 NAME and EXAMPLE. The formal existence and uniqueness are credited separately to the fixed TrureTuring declarations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The defining equation begins at n=2, so no equation incorrectly forces the degree-zero coefficient for n=1 to vanish. Natural subtraction n−1 is exact here.",
+      "clause": "defining-diagonal",
+      "conclusion": "The vanishing equations are an antecedent defining the same A as the original entry. The final divisibility assertion is then required for that A.",
+      "definitions": "C ((n : ℤ) - 1) is the constant series for integer n−1; X is x, A ^ 2 is its series square and coeff (n - 1) selects degree n−1.",
+      "dependencies": "The integer cast precedes subtraction in C ((n : ℤ) - 1). PowerSeries operations encode the product, inverse and coefficient without rational-function evaluation.",
+      "hypotheses": "The normalized coefficient of the nth power of 1+(n−1)xA(x)^2 times the nth inverse power of A is zero for every n greater than one.",
+      "nonvacuity": "The pinned generating_equation states exactly this vanishing equation for every natural n greater than one, jointly with the normalization.",
+      "quantifiers": "The inner binder is universal over n : ℕ with 1 < n, the same integer index range n > 1 given in NAME and verified by the diagonal table.",
+      "scope_and_credit": "NAME at HTML line 131 supplies the range missing from the terse numbered FORMULA (1) at line 251. Both are Hanna’s defining equations and agree with README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the selected coefficient has degree zero and the divisor is one. The type ℤ for k includes zero and negative values, with no truncation in kn−1.",
+      "clause": "all-perturbations-square-divisibility",
+      "conclusion": "The divisibility sign places the integer n squared on the left and the indicated integer coefficient on the right, precisely Hanna’s assertion that the coefficient is divisible by n².",
+      "definitions": "The coefficient is coeff (n - 1) of the nth power of the base containing C (k * (n : ℤ) - 1) times invOfUnit A 1 ^ n; the divisor is (n : ℤ) ^ 2.",
+      "dependencies": "The fixed upstream perturbedDiagonal at lines 260–262 substitutes generatingSeries for A; generating_unique at 248–251 permits that substitution and hanna_conjecture at 276–277 proves the exact conclusion.",
+      "hypotheses": "Only the prior normalization, the defining diagonal equations, and positivity of n constrain this assertion. No hypothesis restricts k or assumes divisibility.",
+      "nonvacuity": "The prior conditions are realized by generatingSeries through generating_equation, and for each positive n the conclusion has the full nonempty integer parameter domain.",
+      "quantifiers": "For every natural n with 0 < n and every integer k, the conclusion is required. This exhausts the positive integers and all signed integer perturbations in FORMULA (2).",
+      "scope_and_credit": "FORMULA (2) at HTML line 253 is Hanna’s original conjecture. TrureTuring hanna_conjecture is a later full formal answer. RELATED SERIES (1) and (2) are separately recorded questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coefficient indices n−1 are nonnegative in both applicable ranges and the inverse has constant term one. No inversion of an indeterminate or negative coefficient index is needed.",
+      "clause": "coefficient-and-inverse-convention",
+      "conclusion": "Multiplication by invOfUnit A 1 ^ n yields the coefficient of the displayed quotient, with the bracket, powers and denominator unchanged in both languages.",
+      "definitions": "coeff implements ordinary coefficient extraction. invOfUnit A 1 is the formal inverse for a series whose constant coefficient is the integer unit one, and its nth power implements division by A(x)^n.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Inverse supplies invOfUnit; PowerSeries supplies C, X and coeff, all at the integral coefficient type.",
+      "hypotheses": "The earlier hypothesis coeff 0 A = 1 ensures formal invertibility in ℤ[[x]], so the denominator convention is meaningful over the integers.",
+      "nonvacuity": "The normalized generatingSeries certified by generating_equation has constant coefficient one, so the formal inverse used by the source convention is well defined.",
+      "quantifiers": "The coefficient convention applies to each degree j in the ordinary formal series, here degree n−1 under the defining and conjecture ranges.",
+      "scope_and_credit": "This clause explicates the quotient in Hanna’s NAME and FORMULA (2). The README gives the convention expressly and the pinned upstream uses the same inverse operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the divisor (1 : ℤ)^2 is one. At k=1 and n>1 the coefficient is the defining zero, while k=0 and negative k remain within the claimed domain.",
+      "clause": "index-and-parameter-boundaries",
+      "conclusion": "Every positive n, including one, is covered by square divisibility for all signed k, including zero. The defining equations apply starting at two.",
+      "definitions": "The source index n is the positive integer row index, whereas n−1 is the degree of the ordinary coefficient. The perturbation parameter k is an integer.",
+      "dependencies": "Nat inequalities implement the index bounds and ℤ multiplication in the base implements signed perturbations. No coerced natural subtraction changes k*n−1.",
+      "hypotheses": "The domain restrictions match the n > 1 wording in NAME and the n > 0 and all integer k wording of FORMULA (2).",
+      "nonvacuity": "Existence of the normalized series is witnessed by generating_equation; positive n and arbitrary integer k give actual admissible indices and parameters.",
+      "quantifiers": "The defining binder has n : ℕ with 1 < n; the concluding binder has n : ℕ with 0 < n and then k : ℤ with no further restriction.",
+      "scope_and_credit": "These ranges are directly attributable to Hanna, source lines 131 and 253. The pinned hanna_conjecture addresses this same full domain in its parameters k, n, hn.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf8ffa5b2d1204375cd52555648dade5ba5675bd9ea6423b2c6ccd552801aa7a",
+  "repository": "lean4human/L4H-20261210-113452-4282-oeis-a365095-perturbed-diagonal-square-divisibility",
+  "reviewer_operation": "site-review-N7SOonQb57sPmLmuST3OlfL0qkAoOCwoyEYt0Bu7Kr8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README original statement and definitions cover the normalized ordinary integer series in OEIS A365095 NAME and EXAMPLE, the complete vanishing condition of FORMULA (1) with the n>1 range from NAME, and the entire divisibility conjecture of FORMULA (2) for every positive n and every integer k. All formulas in the accepted bilingual request agree with those source coordinates and the frozen Lean target. The source separately proposes parity for B and a modulo-16 expression for D in RELATED SERIES (1) and (2), which have distinct definitions and are recorded as separate candidates. The fixed existence and uniqueness declarations certify the domain is inhabited and identify the series without expanding the target beyond the stated conjecture.",
+  "source_digest": "87d147d768332e67dc131803679b240f8d1a786ba1c137e65d89994e0d437766",
+  "target_id": "proposition"
+}
